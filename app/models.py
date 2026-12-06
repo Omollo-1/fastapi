@@ -9,7 +9,7 @@ class Post(Base):
     id = Column(Integer, primary_key=True, autoincrement=True, nullable=False)
     title = Column(String, nullable=False)
     content = Column(String, nullable=False)
-    published = Column(Boolean, nullable=False, server_default=text("TRUE"))
+    published = Column(Boolean, nullable=False, default=True, server_default=text("1"))
     created_at = Column(
         TIMESTAMP(timezone=True),
         nullable=False,

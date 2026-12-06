@@ -4,14 +4,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
-DATABASE_URL = os.getenv("DATABASE_URL")
-if not DATABASE_URL:
-    raise RuntimeError(
-        "DATABASE_URL is not set. In PowerShell, set it before starting Uvicorn, "
-        'for example: $env:DATABASE_URL = "postgresql+psycopg2://USER:PASSWORD@localhost:5432/fastapi"'
-    )
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./fastapi.db")
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
